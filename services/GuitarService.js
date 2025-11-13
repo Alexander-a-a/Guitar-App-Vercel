@@ -32,5 +32,16 @@ class GuitarService {
 		return guitar;
 	}
 
+	async delete(guitarId) {
+
+		const id = Number(guitarId);
+		if (!Number.isInteger(id) || id <= 0) return false;
+
+		const guitar = await this.Guitar.destroy({
+			where: { id }
+		});
+		return id;
+	}
+
 }
 module.exports = GuitarService;
